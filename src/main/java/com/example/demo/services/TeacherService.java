@@ -4,6 +4,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.example.demo.models.TeacherModel;
+import com.example.demo.models.response.ResponseModel;
 import com.example.demo.repositories.TeacherRepository;
 
 @Service
@@ -20,6 +21,28 @@ public class TeacherService {
 	public List<TeacherModel>	getAll(){
 		
 		return (List<TeacherModel>) teacherRepository.findAll();
+	}
+	
+	
+	public ResponseModel update(TeacherModel teacherModel) {
+		try {
+			//validar si el docente existe
+			if(!existeDocente(teacherModel.getId())) {
+				return new ResponseModel(false,"Docente no existe");
+			}else {
+				//como el docente existe entonces vamos a actualizar
+				teacherRepository.save(teacherModel);
+				return new ResponseModel(true,"Docente actualizado");
+			}
+		}catch(Exception ex) {
+			return new ResponseModel(false, ex.toString());
+		}
+		
+		
+	}
+
+	private boolean existeDocente(int Id) {
+		return teacherRepository.findById(Id).isEmpty() ? false : true;
 	}
 	
 }
