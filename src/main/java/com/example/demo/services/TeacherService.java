@@ -40,7 +40,24 @@ public class TeacherService {
 		
 		
 	}
-
+	
+	public ResponseModel deleteTeacher(int Id) {
+		
+		try {
+			
+			if(!existeDocente(Id)) {
+				return new ResponseModel(false,"Docente no existe");
+			}else {
+				teacherRepository.deleteById(Id);
+				return new ResponseModel(true,"Docente eliminado");
+			}
+		
+		}catch(Exception ex){
+			return new ResponseModel(false,ex.getMessage());
+		}
+	}
+		
+	
 	private boolean existeDocente(int Id) {
 		return teacherRepository.findById(Id).isEmpty() ? false : true;
 	}
